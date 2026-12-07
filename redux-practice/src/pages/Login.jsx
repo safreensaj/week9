@@ -1,42 +1,36 @@
+import { useNavigate } from "react-router-dom";
+import {login} from "../features/auth/authSlice"
 import { useDispatch } from "react-redux";
 import { useState } from "react";
-import {login} from "../features/auth/authSlice"
-import {useNavigate} from "react-router-dom"
-
 function Login(){
-    const navigate=useNavigate()
-    const dispatch=useDispatch()
-    const [userName,setUserName]=useState("")
-     const [password,setPassword]=useState("")
-    
-     function handleLogin(){
-        if(userName&&password){
-            const token="my-dummy-password"
-        localStorage.setItem("token",token);
-        localStorage.setItem("user", userName);
-        dispatch(login({
-            user:userName,
-            token:token
-        
-        }))
-        navigate("/dashboard")
+    const navigate = useNavigate();
+    const dispatch=useDispatch();
+    const [email,setEmail]=useState("");
+    const [password,setPassword]=useState("");
+    function handleSubmit(e){
+e.preventDefault();
+if(email && password){
+dispatch(login());
+navigate("/task")
+}
     }
-     }
     return (
         <div>
-<h2>Login page</h2>
+            <h1>Login Page</h1>
+            <form onSubmit={handleSubmit}>
 <input
-type="text"
-placeholder="Enter your name"
-value={userName}
-onChange={(e)=>setUserName(e.target.value)}
+placeholder="Enter email"
+value={email}
+onChange={(e)=>setEmail(e.target.value)}
 />
 <input
-type="password"
+placeholder="Enter password"
 value={password}
 onChange={(e)=>setPassword(e.target.value)}
 />
-<button onClick={handleLogin}>Login</button>
+<button type="submit">Login</button>
+
+            </form>
         </div>
     )
 }

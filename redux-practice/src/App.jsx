@@ -1,12 +1,21 @@
-import { lazy,Suspense } from "react";
-const Dashboard=lazy(()=>import("./pages/Dashboard"))
+import { lazy, Suspense } from "react";
+const Task=lazy(()=>import("./pages/Task"));
+const Login=lazy(()=>import("./pages/Login"));
+import ProtectedRoute from "./components/protectedRoute";
+import { Route, Routes } from "react-router-dom";
+
 function App(){
   return (
-      <div>
-<Suspense fallback={<h2>Loading Dashboard..</h2>}>
-  <Dashboard/>
-</Suspense>
-      </div>
+    <Suspense fallback={<h2>Loading</h2>}>
+    <Routes>
+      <Route path="/" element={<Login/>}/>
+      <Route path="/task" element={
+        <ProtectedRoute>
+          <Task/>
+        </ProtectedRoute>
+      }/>
+    </Routes>
+    </Suspense>
   )
 }
 export default App;
