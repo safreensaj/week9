@@ -8,9 +8,9 @@ import { store } from "./app/store";
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <Provider store={store}>
-      <BrowserRouter>
+       <BrowserRouter> 
     <App />
-    </BrowserRouter>
+     </BrowserRouter> 
     </Provider>
   </StrictMode>,
 )
